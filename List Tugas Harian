@@ -1,0 +1,54 @@
+# Program To-Do List Harian Sederhana
+
+tugas = []
+
+def tampilkan_tugas():
+    if not tugas:
+        print("\nBelum ada tugas yang ditambahkan.")
+    else:
+        print("\nDaftar Tugas Harian:")
+        for i, t in enumerate(tugas, start=1):
+            status = "✓" if t["selesai"] else "✗"
+            print(f"{i}. {t['nama']} [{status}]")
+
+
+def tambah_tugas():
+    nama = input("Masukkan nama tugas: ")
+    tugas.append({"nama": nama, "selesai": False})
+    print("Tugas berhasil ditambahkan!")
+
+
+def tandai_selesai():
+    tampilkan_tugas()
+    if tugas:
+        no = int(input("\nPilih nomor tugas yang selesai: "))
+        if 1 <= no <= len(tugas):
+            tugas[no-1]["selesai"] = True
+            print("Tugas telah ditandai selesai!")
+        else:
+            print("Nomor tugas tidak valid.")
+
+
+def menu():
+    while True:
+        print("\n=== Menu To-Do List Harian ===")
+        print("1. Lihat Tugas")
+        print("2. Tambah Tugas")
+        print("3. Tandai Tugas Selesai")
+        print("4. Keluar")
+
+        pilihan = input("Pilih menu: ")
+
+        if pilihan == "1":
+            tampilkan_tugas()
+        elif pilihan == "2":
+            tambah_tugas()
+        elif pilihan == "3":
+            tandai_selesai()
+        elif pilihan == "4":
+            print("Terima kasih! Program selesai.")
+            break
+        else:
+            print("Pilihan tidak valid. Coba lagi.")
+
+menu()
